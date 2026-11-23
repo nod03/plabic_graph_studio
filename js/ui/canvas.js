@@ -28,6 +28,24 @@
   const ACCENT = '#2f6fdb';
   const TITLE_FONT = '600 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
+  // Colours that change with View > Night mode (the page colours are in css/style.css).
+  // Edges, vertices and strands keep their colours, so a graph reads the same in every mode.
+  const THEMES = {
+    day: { disk: '#ffffff', circle: '#333333', label: '#222222', faceText: '#222222', halo: '#ffffff',
+      tab: '#ecece7', tabLine: '#c2c2bc', tabText: '#222222', tabButton: '#666666', handle: '#8a8a85' },
+    grey: { disk: '#a7a9ac', circle: '#1f1f1f', label: '#e6e6e3', faceText: '#111111', halo: '#a7a9ac',
+      tab: '#55575a', tabLine: '#6a6c70', tabText: '#eeeeea', tabButton: '#c4c4c0', handle: '#a9a9a5' },
+    tan: { disk: '#c9b38e', circle: '#2a2118', label: '#efe5d4', faceText: '#1e1810', halo: '#c9b38e',
+      tab: '#6b5a45', tabLine: '#82705a', tabText: '#f4ead8', tabButton: '#d6c6ab', handle: '#bcab92' },
+  };
+  let theme = THEMES.day;
+
+  /** Switch the canvas colours: 'day', 'grey' or 'tan'. */
+  function setTheme(name) {
+    theme = THEMES[name] || THEMES.day;
+    requestRender();
+  }
+
   let app = null;
   let S = null;
   let svg, defs, worldG, graphsG, overlayG;
@@ -294,9 +312,9 @@
     const grp = el('g', { 'data-uid': g.uid }, graphsG);
     if (!sh.collapsed) {
       const disk = el('g', { transform: diskTransform(g) }, grp);
-      el('circle', { cx: 0, cy: 0, r: 1, fill: '#ffffff' }, disk);
+      el('circle', { cx: 0, cy: 0, r: 1, fill: theme.disk }, disk);
       if (sh.regions && D.ctx) drawRegions(disk, g, A, D);
-      el('circle', { cx: 0, cy: 0, r: 1, fill: 'none', stroke: '#333', 'stroke-width': st.circleW }, disk);
+      el('circle', { cx: 0, cy: 0, r: 1, fill: 'none', stroke: theme.circle, 'stroke-width': st.circleW }, disk);
       if (sh.edges) drawEdges(disk, g, st);
       if (sh.strands && D.ctx) drawStrands(disk, g, A, D, st);
       drawProblems(disk, g, A, st);
@@ -316,7 +334,12 @@
   function drawStrands(parent, g, A, D, st) {
     const sh = g.show;
     const grp = el('g', { fill: 'none', 'stroke-width': st.strandW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent);
-    const ah = Math.max(3.4 * st.strandW, 0.012);
+    // arrowheads: stealth-shaped, at the end of each strand (where it reaches
+    // its boundary vertex); a closed strand has no end, so its arrow is halfway
+    const ah = Math.max(3.6 * st.strandW, 0.013);
+    const len = 1.5 * ah;
+    const halfW = 0.65 * ah;
+    const head = (tip, dvec) => SG.arrowHead(tip, dvec, len, halfW);
     for (const T of A.trips) {
       if (T.kind === 'oneway' && sh.strandOff[T.to]) continue;
       let pts = D.strands[T.id];
@@ -330,19 +353,18 @@
       }
       if (pts.length < 2) continue;
       const colour = T.kind === 'oneway' ? U.strandColour(T.to) : '#555555';
+      const end = T.kind === 'oneway' ? SG.arrowAtEnd(pts, 0.55 * st.vr, len) : null;
       el('path', {
-        d: pathD(pts), stroke: colour,
+        d: pathD(end ? end.trimmed : pts), stroke: colour,
         'stroke-dasharray': T.kind === 'round' ? f4(4 * st.strandW) + ' ' + f4(3 * st.strandW) : null,
       }, grp);
-      const ar = SG.arrowAt(pts, 0.5);
-      const p = ar.point;
-      const dvec = ar.dir;
-      const n = G.leftNormal(dvec);
-      const tip = G.add(p, G.mul(dvec, ah * 0.7));
-      const b0 = G.sub(p, G.mul(dvec, ah * 0.7));
-      const q1 = G.add(b0, G.mul(n, ah * 0.5));
-      const q2 = G.sub(b0, G.mul(n, ah * 0.5));
-      el('path', { d: pathD([tip, q1, q2], true), fill: colour, stroke: 'none' }, grp);
+      let shape;
+      if (end) shape = head(end.tip, end.dir);
+      else {
+        const ar = SG.arrowAt(pts, 0.5);
+        shape = head(G.add(ar.point, G.mul(ar.dir, len / 2)), ar.dir);
+      }
+      el('path', { d: pathD(shape, true), fill: colour, stroke: colour, 'stroke-width': f4(0.25 * st.strandW) }, grp);
     }
   }
 
@@ -446,7 +468,7 @@
         }
       }
     }
-    const grp = el('g', { 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#222', stroke: '#ffffff', 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, parent);
+    const grp = el('g', { 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: theme.faceText, stroke: theme.halo, 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, parent);
     for (const f of A.C.innerFaces) {
       const at = D.facePts[f];
       if (!at) continue;
@@ -459,7 +481,7 @@
 
   function drawBoundaryLabels(parent, g) {
     const R = g.r + labelGap(g);
-    const grp = el('g', { 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 13, fill: '#222' }, parent);
+    const grp = el('g', { 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 13, fill: theme.label }, parent);
     M.boundaryOrder(g).forEach((vid, i) => {
       const a = g.verts[vid].a;
       const t = el('text', { x: f2(g.x + R * Math.cos(a)), y: f2(g.y - R * Math.sin(a)) }, grp);
@@ -475,7 +497,7 @@
   function drawResizeHandle(parent, g) {
     if (g.uid !== S.selected) return;
     const [x, y] = handlePos(g);
-    const grp = el('g', { stroke: '#8a8a85', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, parent);
+    const grp = el('g', { stroke: theme.handle, 'stroke-width': 1.6, 'stroke-linecap': 'round' }, parent);
     for (const s of [3, 7, 11]) el('line', { x1: f2(x + 6), y1: f2(y + 6 - s), x2: f2(x + 6 - s), y2: f2(y + 6) }, grp);
   }
 
@@ -490,12 +512,12 @@
     const grp = el('g', { 'font-family': 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' }, parent);
     el('rect', {
       x: f2(x), y: f2(y), width: f2(w), height: TAB_H, rx: 6,
-      fill: sel ? ACCENT : '#ecece7', stroke: sel ? ACCENT : '#c2c2bc', 'stroke-width': 1,
+      fill: sel ? ACCENT : theme.tab, stroke: sel ? ACCENT : theme.tabLine, 'stroke-width': 1,
     }, grp);
-    const txt = el('text', { x: f2(x + 11), y: f2(y + TAB_H / 2), 'dominant-baseline': 'central', 'font-size': 13, 'font-weight': 600, fill: sel ? '#ffffff' : '#222' }, grp);
+    const txt = el('text', { x: f2(x + 11), y: f2(y + TAB_H / 2), 'dominant-baseline': 'central', 'font-size': 13, 'font-weight': 600, fill: sel ? '#ffffff' : theme.tabText }, grp);
     txt.textContent = g.title;
     const btn = (cx, label) => {
-      const b = el('text', { x: f2(cx), y: f2(y + TAB_H / 2), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 15, fill: sel ? '#e8eefb' : '#666' }, grp);
+      const b = el('text', { x: f2(cx), y: f2(y + TAB_H / 2), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 15, fill: sel ? '#e8eefb' : theme.tabButton }, grp);
       b.textContent = label;
     };
     btn((t.minX0 + t.minX1) / 2, g.show.collapsed ? '+' : '–');
@@ -1446,6 +1468,6 @@
   Object.assign(PGS.canvas = PGS.canvas || {}, {
     init, render, requestRender, drawOverlay, updateHover, setMode, setSpace, cancelDrag, deleteHovered, shiftChanged,
     zoomToFit, zoomBy, ensureVisible, viewCentre, freeCentre, graphBox, viewSize, editTitle, closeTitleEditor, hitTest,
-    worldToDisk, diskToWorld, screenToWorld, addEdgeChecked, checkVertexSpot,
+    worldToDisk, diskToWorld, screenToWorld, addEdgeChecked, checkVertexSpot, setTheme,
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

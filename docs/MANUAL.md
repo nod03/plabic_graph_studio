@@ -64,6 +64,11 @@ The two windows can be dragged by their title bars, resized from their
 bottom-right corners, and minimised with **–**. **View** can hide them or put
 them back.
 
+**Night mode.** Press N, or choose it at the bottom of the **View** menu, to
+darken the page and the disks to grey; press N again for tan, and once more
+to go back to day mode. Edges, vertices and strands keep their colours, and
+TikZ exports are not affected. The program remembers your choice.
+
 ## 3. Building a graph
 
 **Edit > New empty graph** (or right-click empty canvas) adds an empty disk
@@ -126,7 +131,7 @@ cell of $\mathrm{Gr}(2,4)$, and the top cell of $\mathrm{Gr}(3,6)$.
 
 **Strands** are on by default, each in its own colour (the colour next to
 "strand $i$" in the Visibility window). Strand $i$ is the trip that **ends**
-at boundary vertex $i$; its arrow points the way it travels. Trips turn
+at boundary vertex $i$, and its arrowhead sits there. Trips turn
 maximally right at black vertices and maximally left at white ones (FWZ Def
 7.1.8). They are drawn as in OPS Def 6.2: the two strands along an edge cross
 at its midpoint when its ends have different colours, and run side by side
@@ -310,6 +315,7 @@ include it in their condition (2), and so does the program.
 | --- | --- |
 | Pan | drag empty space or the inside of a disk; or middle-drag; or hold Space and drag |
 | Zoom | mouse wheel or pinch; + and − keys; F fits everything on screen |
+| Night mode | N switches between day, grey and tan; or the View menu |
 | New graph | Edit > New empty graph, or right-click empty space |
 | Move or resize a graph | drag its title tab; drag the handle at its lower right |
 | Rename | click the title |

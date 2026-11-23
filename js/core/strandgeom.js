@@ -188,6 +188,42 @@
     return { point: at.point, dir };
   }
 
+  /** The point at distance d before the end of a polyline, and the segment it lies on (null if too short). */
+  function pointFromEnd(pts, d) {
+    let rest = d;
+    for (let i = pts.length - 1; i > 0; i--) {
+      const a = pts[i - 1];
+      const b = pts[i];
+      const l = G.dist(a, b);
+      if (l > 0 && l >= rest) return { point: G.add(b, G.mul(G.sub(a, b), rest / l)), seg: i - 1 };
+      rest -= l;
+    }
+    return null;
+  }
+
+  /**
+   * An arrowhead at the end of a strand: its tip lies `setback` before the
+   * end (so that it stops at the boundary vertex's dot) and it is `len` long.
+   * Returns { tip, dir, trimmed } where `trimmed` is the strand cut off inside
+   * the head (so the line does not poke out past the tip), or null if the
+   * strand is too short.
+   */
+  function arrowAtEnd(pts, setback, len) {
+    const tip = pointFromEnd(pts, setback);
+    const base = pointFromEnd(pts, setback + len);
+    const cut = pointFromEnd(pts, setback + 0.6 * len);
+    if (!tip || !base || !cut) return null;
+    const dir = G.unit(G.sub(tip.point, base.point));
+    return { tip: tip.point, dir, trimmed: pts.slice(0, cut.seg + 1).concat([cut.point]) };
+  }
+
+  /** A stealth-shaped arrowhead (polygon: tip, wing, notch, wing) with its tip at `tip`, pointing along `dir`. */
+  function arrowHead(tip, dir, len, halfW) {
+    const n = G.leftNormal(dir);
+    const base = G.sub(tip, G.mul(dir, len));
+    return [tip, G.add(base, G.mul(n, halfW)), G.add(base, G.mul(dir, 0.3 * len)), G.sub(base, G.mul(n, halfW))];
+  }
+
   function boundaryAngleOf(g, C, label) {
     return g.verts[C.boundary[label - 1]].a;
   }
@@ -333,6 +369,6 @@
 
   PGS.strandgeom = {
     regionPlan, simplify,
-    context, dartPiece, strandPoints, arrowAt, strandRegion, facePolygon, faceLabelPoint, fullCircle, inRings, sideSign,
+    context, dartPiece, strandPoints, arrowAt, arrowAtEnd, arrowHead, strandRegion, facePolygon, faceLabelPoint, fullCircle, inRings, sideSign,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

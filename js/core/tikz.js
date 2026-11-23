@@ -62,7 +62,8 @@
     out.push('% needs \\usepackage{tikz} and \\usetikzlibrary{decorations.markings, patterns.meta} in the preamble');
     out.push('\\begin{tikzpicture}[scale=' + num(scale) + ', line cap=round, line join=round,');
     out.push('  pgsedge/.style={line width=0.9pt},');
-    out.push('  pgsstrand/.style={line width=0.7pt, postaction={decorate},');
+    out.push('  pgsstrand/.style={line width=0.7pt},');
+    out.push('  pgsclosed/.style={line width=0.7pt, dashed, postaction={decorate},');
     out.push('    decoration={markings, mark=at position 0.5 with {\\arrow{stealth}}}},');
     out.push('  pgsvertex/.style={circle, draw=black, line width=0.6pt, inner sep=0pt, minimum size=4.2pt},');
     out.push('  pgsboundary/.style={circle, fill=black, inner sep=0pt, minimum size=2.6pt}]');
@@ -119,9 +120,18 @@
       out.push('% strands (strand i ends at boundary vertex i)');
       for (const T of A.trips) {
         if (T.kind === 'oneway' && !strandOn(T.to)) continue;
-        const pts = SG.simplify(SG.strandPoints(ctx, T), 0.0012);
-        const col = T.kind === 'oneway' ? colourName(T.to) : 'black';
-        out.push('\\draw[pgsstrand, ' + col + '] ' + pathOf(pts, T.kind === 'round') + ';' + (T.kind === 'oneway' ? ' % strand ' + T.to : ' % closed strand'));
+        const raw = SG.strandPoints(ctx, T);
+        if (T.kind !== 'oneway') {
+          out.push('\\draw[pgsclosed, gray] ' + pathOf(SG.simplify(raw, 0.0012), true) + '; % closed strand');
+          continue;
+        }
+        // arrowhead at the end, where the strand reaches boundary vertex T.to, as on the canvas;
+        // 2 mm long and 1.7 mm wide whatever the scale, its tip at the edge of the boundary dot
+        const cm = 1 / scale;
+        const end = SG.arrowAtEnd(raw, 0.046 * cm, 0.2 * cm);
+        const col = colourName(T.to);
+        out.push('\\draw[pgsstrand, ' + col + '] ' + pathOf(SG.simplify(end ? end.trimmed : raw, 0.0012)) + '; % strand ' + T.to);
+        if (end) out.push('\\fill[' + col + '] ' + pathOf(SG.arrowHead(end.tip, end.dir, 0.2 * cm, 0.085 * cm), true) + ';');
       }
     }
 

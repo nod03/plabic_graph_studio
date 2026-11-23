@@ -663,6 +663,42 @@
   }
 
   /** Zoom 1, with the world origin in the middle of the free part of the canvas. */
+  // ---------------------------------------------------------------------------
+  // Night mode (View menu, or N): darker page and disks, grey or tan
+  // ---------------------------------------------------------------------------
+
+  const THEME_KEY = 'pgs-theme';
+  const THEMES = ['day', 'grey', 'tan'];
+  const THEME_NAMES = { day: 'Day mode', grey: 'Night mode, grey', tan: 'Night mode, tan' };
+  let theme = 'day';
+
+  function setTheme(name, quiet) {
+    theme = THEMES.includes(name) ? name : 'day';
+    document.body.classList.remove('theme-grey', 'theme-tan');
+    if (theme !== 'day') document.body.classList.add('theme-' + theme);
+    CV.setTheme(theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (e) {
+      // private windows may not allow storage; the mode then lasts for this visit only
+    }
+    if (!quiet) status(THEME_NAMES[theme] + '.', 'ok');
+  }
+
+  function nextTheme() {
+    setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]);
+  }
+
+  function restoreTheme() {
+    let t = 'day';
+    try {
+      t = localStorage.getItem(THEME_KEY) || 'day';
+    } catch (e) {
+      t = 'day';
+    }
+    setTheme(t, true);
+  }
+
   function resetView() {
     const c = CV.freeCentre();
     S.view.z = 1;
@@ -778,7 +814,9 @@
           { label: 'Put the windows back', action: resetWindows },
           '-',
           { label: 'Show all graphs', action: () => { S.graphs.forEach((h) => { h.show.graph = true; h.show.collapsed = false; }); showChanged(); CV.zoomToFit(); } },
-        ];
+          '-',
+          { head: 'Background (N switches)' },
+        ].concat(THEMES.map((t) => ({ label: THEME_NAMES[t], key: t === theme ? '✓' : '', action: () => setTheme(t) })));
       case 'examples':
         return [{ head: 'Worked examples from FWZ Chapter 7' }].concat(PGS.examples.LIST.map((ex) => ({ label: ex.label, action: () => loadExample(ex.key) })));
       case 'help':
@@ -799,6 +837,7 @@
     const rows = [
       ['Pan', 'drag empty space or the inside of a disk; or middle-drag; or hold Space and drag'],
       ['Zoom', 'mouse wheel or pinch; + and − keys; F fits everything on screen'],
+      ['Night mode', 'N switches between day, grey and tan; or the View menu'],
       ['New graph', 'Edit > New empty graph, or right-click empty space'],
       ['Move / resize a graph', 'drag its title tab / drag the small handle at its lower right'],
       ['Rename a graph', 'click its title'],
@@ -913,6 +952,10 @@
       CV.zoomToFit();
       return;
     }
+    if (k === 'n' || k === 'N') {
+      nextTheme();
+      return;
+    }
     if (k === '+' || k === '=') {
       CV.zoomBy(1.25);
       return;
@@ -975,6 +1018,7 @@
     });
     window.addEventListener('beforeunload', saveNow);
 
+    restoreTheme();
     resetView();
     const restored = restoreAutosave();
     if (!restored) firstGraph();
