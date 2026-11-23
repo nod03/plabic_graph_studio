@@ -1,0 +1,17 @@
+{
+  "name": "plabic-graph-studio",
+  "version": "1.0.0",
+  "description": "Build, change and test plabic graphs, save them as files and export them to TikZ.",
+  "private": true,
+  "bin": {
+    "pgs": "cli/pgs.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "examples": "node tools/make-examples.js",
+    "manual": "node tools/build-manual.js"
+  }
+}

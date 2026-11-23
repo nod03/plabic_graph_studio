@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plabic Graph Studio</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="menubar">
+  <div class="menu-button" data-menu="file">File</div>
+  <div class="menu-button" data-menu="edit">Edit</div>
+  <div class="menu-button" data-menu="view">View</div>
+  <div class="menu-button" data-menu="examples">Examples</div>
+  <div class="menu-button" data-menu="help">Help</div>
+  <div id="modebar">
+    <span class="mode-hint">Hold</span>
+    <button class="mode-btn" data-mode="M1" title="Hold 1 (or click to stay in this mode): square move (M1)">1 · M1</button>
+    <button class="mode-btn" data-mode="M2" title="Hold 2 (or click to stay in this mode): add or remove a bivalent vertex (M2)">2 · M2</button>
+    <button class="mode-btn" data-mode="M3" title="Hold 3 (or click to stay in this mode): contract or uncontract an edge (M3)">3 · M3</button>
+  </div>
+</div>
+
+<svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<div id="statusbar"><span id="status-msg"></span><span id="status-graph"></span></div>
+
+<div class="window" id="win-vis" style="left:12px; top:44px; width:250px; height:420px;">
+  <div class="win-title"><span>Visibility</span><span class="win-btn" data-act="min" title="Minimise">–</span></div>
+  <div class="win-body" id="vis-body"></div>
+</div>
+
+<div class="window dark" id="win-console" style="right:12px; bottom:36px; width:560px; height:300px;">
+  <div class="win-title"><span>Console</span><span class="win-btn" data-act="min" title="Minimise">–</span></div>
+  <div class="win-body console-body">
+    <div id="console-out" tabindex="-1"></div>
+    <div id="console-in-row"><span class="prompt">&gt;</span><input id="console-in" spellcheck="false" autocomplete="off" placeholder="type a command, e.g. help"></div>
+  </div>
+</div>
+
+<input type="file" id="file-input" accept=".json,application/json" hidden>
+
+<script src="js/core/util.js"></script>
+<script src="js/core/geometry.js"></script>
+<script src="js/core/model.js"></script>
+<script src="js/core/comb.js"></script>
+<script src="js/core/perm.js"></script>
+<script src="js/core/analysis.js"></script>
+<script src="js/core/strandgeom.js"></script>
+<script src="js/core/layout.js"></script>
+<script src="js/core/moves.js"></script>
+<script src="js/core/bridge.js"></script>
+<script src="js/core/tikz.js"></script>
+<script src="js/core/commands.js"></script>
+<script src="js/core/examples.js"></script>
+<script src="js/ui/panels.js"></script>
+<script src="js/ui/canvas.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>

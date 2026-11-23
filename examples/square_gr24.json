@@ -1,0 +1,44 @@
+{
+  "format": "plabic-graph-studio",
+  "version": 1,
+  "graphs": [
+    {
+      "title": "square_Gr24",
+      "boundary": [
+        {"id":"b1","angle":45},
+        {"id":"b2","angle":-45},
+        {"id":"b3","angle":-135},
+        {"id":"b4","angle":135}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"white","x":-0.3,"y":0.3},
+        {"id":"v2","colour":"black","x":0.3,"y":0.3},
+        {"id":"v3","colour":"white","x":0.3,"y":-0.3},
+        {"id":"v4","colour":"black","x":-0.3,"y":-0.3}
+      ],
+      "edges": [
+        ["b1","v2"],
+        ["b2","v3"],
+        ["b3","v4"],
+        ["b4","v1"],
+        ["v1","v2"],
+        ["v2","v3"],
+        ["v3","v4"],
+        ["v4","v1"]
+      ],
+      "canvas": {"x":0,"y":0,"r":168},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "format": "plabic-graph-studio",
+  "version": 1,
+  "graphs": [
+    {
+      "title": "square_no_coordinates",
+      "boundary": 4,
+      "vertices": [
+        {"id":"v1","colour":"white","around":["b4","v2","v4"]},
+        {"id":"v2","colour":"black","around":["b1","v3","v1"]},
+        {"id":"v3","colour":"white","around":["b2","v4","v2"]},
+        {"id":"v4","colour":"black","around":["b3","v1","v3"]}
+      ],
+      "edges": [
+        ["b1","v2"],
+        ["b2","v3"],
+        ["b3","v4"],
+        ["b4","v1"],
+        ["v1","v2"],
+        ["v2","v3"],
+        ["v3","v4"],
+        ["v4","v1"]
+      ]
+    }
+  ]
+}

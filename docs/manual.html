@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plabic Graph Studio: user manual</title>
+<style>
+:root { --bg: #ffffff; --text: #1f1f1f; --muted: #5f5f5a; --line: #dcdcd6; --code: #f4f4f1; --accent: #2f6fdb; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161616; --text: #e8e8e4; --muted: #a5a5a0; --line: #3a3a37; --code: #222220; --accent: #7fb3ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 16px 0 12px; }
+h2 { font-size: 22px; margin: 40px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+a { color: var(--accent); }
+code { font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--code); padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+pre code { padding: 0; background: none; }
+table { border-collapse: collapse; margin: 12px 0; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+td:first-child { white-space: nowrap; }
+figure { margin: 18px 0; }
+img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+li { margin: 4px 0; }
+.top { font-size: 14px; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<main>
+<p class="top"><a href="manual.html">User manual</a> · <a href="file_format.html">File format</a> · <a href="../index.html">Open the program</a></p>
+<h1 id="plabic-graph-studio-user-manual">Plabic Graph Studio: user manual</h1>
+<p>Plabic Graph Studio is for building plabic graphs quickly, changing them with the moves (M1), (M2), (M3), testing them (reducedness, decorated permutation, Grassmann necklace, positroid, face labels, equivalence), saving and loading them, and exporting them as TikZ code for Overleaf.</p>
+<p>It follows the conventions of Fomin–Williams–Zelevinsky, <em>Introduction to Cluster Algebras</em>, Chapter 7 (FWZ) first, then Oh–Postnikov–Speyer (OPS), then Postnikov (2006). Section 10 lists them.</p>
+<figure><img alt="The main window" src="img/overview.png" width="1280"></figure>
+<h2 id="contents">Contents</h2>
+<ol><li><a href="#starting-the-program">Starting the program</a></li>
+<li><a href="#the-screen">The screen</a></li>
+<li><a href="#building-a-graph">Building a graph</a></li>
+<li><a href="#strands-face-labels-and-regions">Strands, face labels and regions</a></li>
+<li><a href="#the-moves-m1-m2-m3">The moves (M1), (M2), (M3)</a></li>
+<li><a href="#the-console">The console</a></li>
+<li><a href="#a-graph-from-a-decorated-permutation">A graph from a decorated permutation</a></li>
+<li><a href="#saving-opening-and-sharing-files">Saving, opening and sharing files</a></li>
+<li><a href="#tikz-for-overleaf">TikZ for Overleaf</a></li>
+<li><a href="#conventions-and-sources">Conventions and sources</a></li>
+<li><a href="#mouse-and-keyboard">Mouse and keyboard</a></li>
+<li><a href="#when-something-does-not-work">When something does not work</a></li></ol>
+<h2 id="starting-the-program">1. Starting the program</h2>
+<p>There is nothing to install. Open the folder <code>plabic_graph_studio</code> and double-click <code>index.html</code>. It opens in your web browser (Chrome, Edge, Firefox or Safari) and works without an internet connection.</p>
+<ul><li>Your work is kept <strong>in this browser</strong> automatically: close the tab and open <code>index.html</code> again, and your graphs are still there. <strong>File &gt; New workspace</strong> starts afresh (and Ctrl+Z brings the old workspace back).</li>
+<li>To keep a copy, or to move graphs to another computer, use <strong>File &gt; Save workspace</strong> (Ctrl+S). This makes a <code>.json</code> file (section 8).</li>
+<li>On a Mac, use Cmd wherever this manual says Ctrl.</li></ul>
+<p>If you received the program as a GitHub repository, download it with the green <strong>Code</strong> button, then <strong>Download ZIP</strong>, unzip it, and double-click <code>index.html</code>.</p>
+<h2 id="the-screen">2. The screen</h2>
+<ul><li><strong>Menu bar</strong> (top): File, Edit, View, Examples, Help. On the right are the three mode buttons <strong>1 · M1</strong>, <strong>2 · M2</strong>, <strong>3 · M3</strong> (section 5).</li>
+<li><strong>Canvas</strong> (middle): your graphs, each in its own disk with a <strong>title tab</strong> above it. Drag empty space to pan, and use the mouse wheel (or pinch on a trackpad) to zoom. The selected graph has a blue tab.</li>
+<li><strong>Visibility</strong> window (left): one entry per graph, with tick boxes for edges, strands (and each strand separately), boundary labels, face labels and regions. Click a graph's name to select it and bring it into view.</li>
+<li><strong>Console</strong> (bottom right, black): type commands such as <code>isreduced untitled_graph_1</code> (section 6). Output can be copied.</li>
+<li><strong>Status bar</strong> (bottom): on the left, what the last action did, or what the mouse is pointing at; on the right, a summary of the selected graph (number of boundary vertices and faces, whether it is reduced, its decorated permutation).</li></ul>
+<p>The two windows can be dragged by their title bars, resized from their bottom-right corners, and minimised with <strong>–</strong>. <strong>View</strong> can hide them or put them back.</p>
+<h2 id="building-a-graph">3. Building a graph</h2>
+<p><strong>Edit &gt; New empty graph</strong> (or right-click empty canvas) adds an empty disk called <code>untitled_graph_1</code>, <code>untitled_graph_2</code>, ... When the program starts for the first time there is already one.</p>
+<ol><li><strong>Boundary vertices.</strong> Right-click the circle where you want one. Labels always run clockwise <span class="math" data-tex="1, 2, \dots, n">1, 2, …, n</span> (FWZ Def 7.1.1): if you add a vertex between 2 and 3 it becomes 3, and the later labels move up by one.</li>
+<li><strong>Change the labelling.</strong> Drag a label number around the circle. Dragging 1 one step clockwise (to where 2 was) moves every label one step clockwise. Or right-click a boundary vertex and choose <strong>Make this vertex label 1</strong>.</li>
+<li><strong>Internal vertices.</strong> Right-click inside the disk. New vertices are black; <strong>click</strong> a vertex to switch between black and white.</li>
+<li><strong>Edges.</strong> Press on a vertex, drag to another vertex, and let go.<ul><li>Let go on empty space inside the disk to make a new black vertex there, joined to the first one.</li>
+<li>Let go on the circle to make a new boundary vertex there, joined to the first one.</li>
+<li>A boundary vertex has exactly one edge, so a second edge to it is refused.</li>
+<li>If a straight edge would cross another edge, the program bends it once to go around. If that is not possible it refuses, and the status bar says why; draw the edge to an empty spot first, or move things out of the way.</li></ul></li>
+<li><strong>Move a vertex</strong>: Shift+drag it. Boundary vertices slide along the circle but cannot pass their neighbours. If edges would cross, the vertex is put back.</li>
+<li><strong>Bend an edge</strong>: Shift+drag it. This adds a bend point; Shift+drag a bend point to move it. Right-click the edge and choose <strong>Straighten edge</strong> to remove the bends.</li>
+<li><strong>Delete</strong>: point at a vertex or edge and press Delete (or Backspace), or right-click it. Deleting a vertex deletes its edges.</li></ol>
+<p>Ctrl+Z undoes and Ctrl+Shift+Z (or Ctrl+Y) redoes any change, including moves and deletions.</p>
+<p><strong>The drawing is the graph.</strong> The program reads the cyclic order of the edges around each vertex from the picture, exactly as you see it. While the graph is incomplete, the status bar says what is missing, for example &quot;boundary vertex 3 has no edge&quot;, and the vertices or edges concerned are ringed in orange (red for edges that cross). Strands are drawn as soon as the picture can be read, even before the graph is complete.</p>
+<p><strong>Graphs as objects.</strong> Drag a graph by its title tab. Click the title to rename the graph (press Enter to keep the new name, Esc to cancel). Drag the small striped handle at the lower right of the selected graph to resize it. The <strong>–</strong> on the tab minimises the graph to its tab, and <strong>×</strong> hides it (tick it in the Visibility window to show it again). Right-click the tab for <strong>Rename</strong>, <strong>Duplicate</strong>, <strong>Delete</strong>, <strong>Tidy layout</strong>, <strong>Export to TikZ</strong> and <strong>Save as file</strong>.</p>
+<p><strong>Tidy layout</strong> redraws the graph with straight edges, evenly spread out, keeping the boundary vertices where they are. It never changes the plabic graph itself, only the picture.</p>
+<p>The <strong>Examples</strong> menu has the worked examples of FWZ Chapter 7 (Figures 7.1(a), 7.1(b) = 7.6 (left), 7.6 (right), 7.55), the square graph of the top cell of <span class="math" data-tex="\mathrm{Gr}(2,4)">Gr(2,4)</span>, and the top cell of <span class="math" data-tex="\mathrm{Gr}(3,6)">Gr(3,6)</span>.</p>
+<h2 id="strands-face-labels-and-regions">4. Strands, face labels and regions</h2>
+<p><strong>Strands</strong> are on by default, each in its own colour (the colour next to &quot;strand <span class="math" data-tex="i">i</span>&quot; in the Visibility window). Strand <span class="math" data-tex="i">i</span> is the trip that <strong>ends</strong> at boundary vertex <span class="math" data-tex="i">i</span>; its arrow points the way it travels. Trips turn maximally right at black vertices and maximally left at white ones (FWZ Def 7.1.8). They are drawn as in OPS Def 6.2: the two strands along an edge cross at its midpoint when its ends have different colours, and run side by side when its ends have the same colour. A closed strand (a roundtrip, which only happens in non-reduced graphs) is drawn grey and dashed.</p>
+<p>Untick <strong>strands</strong> to hide all of them, or open the list (the small triangle) to hide single strands.</p>
+<p><strong>Face labels</strong> (off by default) are the target labels: <span class="math" data-tex="i">i</span> is in the label of a face when the face lies to the left of strand <span class="math" data-tex="i">i</span> (OPS Def 6.5, FWZ Thm 7.13.16). A label such as <code>146</code> means <span class="math" data-tex="\lbrace 1,4,6 \rbrace"> 1,4,6 </span>; when there are 10 or more boundary vertices labels are written with braces, like <code>{1,4,10}</code>.</p>
+<p><strong>Regions</strong> (off by default): tick <strong>regions</strong>, open its list, and tick &quot;left of strand <span class="math" data-tex="i">i</span>&quot; for the strands you want. Each region is shaded in its strand's colour, and where several regions overlap the colours alternate in stripes.</p>
+<ul><li>With <strong>edges</strong> shown, a region is the union of the faces to the left of the strand, so it is bounded by the edges the strand follows.</li>
+<li>With <strong>edges</strong> hidden, the region is bounded by the strand itself, as in a Postnikov diagram.</li></ul>
+<figure><img alt="Regions to the left of strands 1 and 4, edges hidden" src="img/regions.png" width="618"></figure>
+<h2 id="the-moves-m1-m2-m3">5. The moves (M1), (M2), (M3)</h2>
+<p>The moves are those of FWZ Def 7.1.5. <strong>Hold</strong> the key 1, 2 or 3 and point at the graph: what the move would change is outlined, <strong>green</strong> if the move is possible and <strong>red</strong> if not (the status bar then says why). <strong>Click</strong> to make the move. Let go of the key to leave the mode. To stay in a mode without holding a key, click <strong>1 · M1</strong>, <strong>2 · M2</strong> or <strong>3 · M3</strong> at the top right (click again, or press Esc, to leave).</p>
+<ul><li><strong>(M1) square move.</strong> Point inside a square face. If its four vertices are trivalent and alternate in colour, clicking swaps all four colours.</li>
+<li><strong>(M2) bivalent vertices.</strong> Point at a vertex with two edges and click to remove it (its two edges become one). Point at an edge and click to insert a bivalent black vertex there; Shift+click inserts a white one.</li>
+<li><strong>(M3) contracting and uncontracting.</strong> Point at an edge whose ends are internal vertices of the same colour and click to contract it. Point next to an internal vertex to split it in two: the edges on the side you point to go to the new vertex (they are outlined, and the new vertex is shown faintly); move around the vertex to choose other edges, then click.</li></ul>
+<figure><img alt="Hovering in (M1) mode over the square face" src="img/move.png" width="612"></figure>
+<p>The moves can also be found by right-clicking a vertex or an edge.</p>
+<p>A move is refused when the current picture has no room for it, for example when contracting an edge would make other edges cross. Move vertices (Shift+ drag) or use <strong>Tidy layout</strong>, then try again.</p>
+<h2 id="the-console">6. The console</h2>
+<p>Type a command in the console and press Enter. ↑ and ↓ bring back earlier commands, and Tab completes command names and graph titles. When you leave out the graph, the selected graph is used. Titles with spaces go in quotes: <code>isreduced &quot;my graph&quot;</code>.</p>
+<p>Most answers also come as a line marked <code>LaTeX:</code> that you can paste into your notes, for example <code>$\widetilde{\pi}_G = (3,4,5,1,2,\overline{6})$</code>. TikZ code comes in a box with a <strong>Copy</strong> button.</p>
+<table><thead><tr><th>Command</th><th>What it gives</th></tr></thead><tbody><tr><td><code>isreduced G</code></td><td>Whether <span class="math" data-tex="G">G</span> is reduced. If not, every failure is reported as one of OPS's three strand conditions (OPS p. 11): (1) no strand is a closed loop, (2) no strand passes through itself, except a fixed point at a lollipop, (3) no two strands cross twice in the same order. It names the strands and the edges where it happens.</td></tr><tr><td><code>decperm G</code></td><td>The decorated trip permutation <span class="math" data-tex="\widetilde{\pi}_G">π̃_G</span> (FWZ Def 7.1.20), for a reduced graph.</td></tr><tr><td><code>necklace G</code></td><td>The Grassmann necklace <span class="math" data-tex="\mathcal{I} = (I_1, \dots, I_n)">I = (I_1, …, I_n)</span> (FWZ Lemma 7.13.9); <span class="math" data-tex="I_\ell">I_ℓ</span> is also the label of the boundary face between <span class="math" data-tex="\ell - 1">ℓ - 1</span> and <span class="math" data-tex="\ell">ℓ</span>. <code>necklace (3,4,5,1,2,6w)</code> works on a permutation directly.</td></tr><tr><td><code>positroid G</code></td><td>The positroid <span class="math" data-tex="\mathcal{M}_{\mathcal{I}}">M_I</span> (FWZ Def 7.13.12–7.13.13 = OPS Def 4.2). Long lists are cut at 400 sets; add <code>all</code> to see every set. Also works on a permutation.</td></tr><tr><td><code>facelabels G</code></td><td>The face labels <span class="math" data-tex="\mathcal{F}(G)">F(G)</span> (target labels).</td></tr><tr><td><code>isequivalent G H</code></td><td>Whether <span class="math" data-tex="G">G</span> and <span class="math" data-tex="H">H</span> are move-equivalent and whether they are strongly equivalent. For reduced graphs: move-equivalent exactly when they have the same decorated permutation (FWZ Thm 7.1.23), and strongly equivalent when they also have the same face labels (FWZ Def 7.13.15); the labels that differ are listed.</td></tr><tr><td><code>graphfrom_decperm P [title]</code></td><td>A new reduced plabic graph with decorated permutation <span class="math" data-tex="P">P</span> (section 7).</td></tr><tr><td><code>trips G</code></td><td>Each strand as a list of the vertices it passes.</td></tr><tr><td><code>weaksep G</code></td><td>Checks that the face labels are pairwise weakly separated, contain the necklace, lie in the positroid, and form a maximal such collection (FWZ Thm 7.13.16).</td></tr><tr><td><code>tikz G [scale]</code></td><td>TikZ code for <span class="math" data-tex="G">G</span> as it is shown (section 9).</td></tr><tr><td><code>list</code></td><td>All graphs, with a one-line summary each.</td></tr><tr><td><code>clear</code></td><td>Clears the console.</td></tr><tr><td><code>help</code></td><td>The list of commands.</td></tr></tbody></table>
+<p><strong>Decorated permutations</strong> are typed in one-line notation: <code>(3,4,5,1,2,6w)</code>. A fixed point at a white lollipop is followed by <code>w</code> (FWZ write it with an overline, <span class="math" data-tex="\overline{6}">6̅</span>; OPS write <span class="math" data-tex="\mathrm{col}(6) = -1">col(6) = -1</span>), and one at a black lollipop by <code>b</code> (underline, <span class="math" data-tex="\underline{6}">6̲</span>; <span class="math" data-tex="\mathrm{col}(6) = +1">col(6) = +1</span>). Typing <code>\overline{6}</code> or <code>\underline{6}</code> also works.</p>
+<h2 id="a-graph-from-a-decorated-permutation">7. A graph from a decorated permutation</h2>
+<p><code>graphfrom_decperm (4,5,6,1,2,3)</code> makes a reduced plabic graph whose decorated permutation is the one given, adds it to the canvas and checks it. An optional title can follow: <code>graphfrom_decperm (3,4,5,1,2,6w) my_graph</code>.</p>
+<p><strong>Is it easy?</strong> Yes. The program uses the bridge decomposition of FWZ Section 7.10: it writes the permutation as a product of transpositions (&quot;bridges&quot;, FWZ Def 7.9.13 and Def 7.10.1), draws one vertical line per boundary vertex and one bridge (a white and a black vertex joined by an edge) per transposition, and puts lollipops at the fixed points. FWZ Thm 7.10.3 says the result is reduced with the right decorated permutation, and the program checks this every time. Then it removes the bivalent vertices left at the ends of the lines with (M2) (type <code>keep</code> after the permutation to keep them, which gives exactly FWZ's graph) and tidies the drawing.</p>
+<p><strong>Is there a &quot;simplest&quot; one?</strong> Not in a strong sense. All reduced plabic graphs with the same decorated permutation are joined by moves (FWZ Thm 7.1.23) and have the same number of faces, <span class="math" data-tex="k(n-k) - \ell(\widetilde{\pi}) + 1">k(n-k) - ℓ(π̃) + 1</span> (FWZ Cor 7.10.5, where FWZ write <span class="math" data-tex="a, b">a, b</span> for <span class="math" data-tex="k, n">k, n</span>), so no graph has fewer faces than another. The number of vertices can still change, since (M2) and (M3) add or remove vertices. Two standard choices are the bridge decomposition used here and Postnikov's graph built from the Le-diagram (Postnikov 2006, Sections 6 and 20); the program could add the second if it would help.</p>
+<h2 id="saving-opening-and-sharing-files">8. Saving, opening and sharing files</h2>
+<ul><li><strong>File &gt; Save workspace</strong> (Ctrl+S) saves all graphs in one <code>.json</code> file. <strong>File &gt; Save selected graph</strong> saves one graph.</li>
+<li><strong>File &gt; Open</strong> (Ctrl+O) replaces the workspace with the graphs in a file (Ctrl+Z goes back). <strong>File &gt; Import graphs</strong> adds them to the workspace. You can also drop <code>.json</code> files onto the window.</li>
+<li>The <code>examples</code> folder has the built-in examples as files.</li></ul>
+<p>The files are plain text, described in <a href="file_format.html">docs/FILE_FORMAT.md</a>, so you, other programs and other Claude threads can read and write them. They can even be written without coordinates (each vertex lists its neighbours clockwise), and the program works out a drawing.</p>
+<p>There is also a command-line version that runs the console commands on files (it needs Node.js):</p>
+<pre><code>node cli/pgs.js examples/fwz_chapter7.json list
+node cli/pgs.js examples/fwz_chapter7.json isreduced FWZ_Fig_7.55
+node cli/pgs.js -e &quot;graphfrom_decperm (3,4,5,1,2,6w) my_graph&quot; -o my_graph.json</code></pre>
+<h2 id="tikz-for-overleaf">9. TikZ for Overleaf</h2>
+<p>Right-click a graph's tab and choose <strong>Export to TikZ</strong>, or use <strong>File &gt; Export selected graph to TikZ</strong>, or type <code>tikz G</code> (or <code>tikz G 2</code> for a disk of radius 2 cm; the default is 3 cm). The code appears in the console; press <strong>Copy</strong> and paste it into your document. Your preamble needs</p>
+<pre><code>\usepackage{tikz}
+\usetikzlibrary{decorations.markings, patterns.meta}</code></pre>
+<p>The picture shows what is shown on the canvas: edges, vertices, strands with arrows (in the same colours), boundary labels, face labels, and regions with stripes where they overlap. Hide what you do not want before exporting.</p>
+<h2 id="conventions-and-sources">10. Conventions and sources</h2>
+<table><tbody><tr><td>Plabic graph</td><td>FWZ Def 7.1.1. Boundary vertices are labelled <span class="math" data-tex="1, \dots, n">1, …, n</span> clockwise; each has exactly one edge.</td></tr><tr><td>Moves</td><td>FWZ Def 7.1.5: (M1) square move, (M2) remove or add a bivalent vertex, (M3) contract or uncontract an edge between two internal vertices of the same colour.</td></tr><tr><td>Reduced</td><td>FWZ Def 7.1.6. The test uses FWZ Thm 7.8.5 and Postnikov 2006 Thm 13.2; leaves are first removed as FWZ Def 7.1.6 says, and failures are reported in OPS's three strand conditions.</td></tr><tr><td>Trips</td><td>FWZ Def 7.1.8: maximally right at black vertices, maximally left at white ones.</td></tr><tr><td>Strand <span class="math" data-tex="i">i</span></td><td>The trip that ends at boundary vertex <span class="math" data-tex="i">i</span>, drawn as in OPS Def 6.2.</td></tr><tr><td>Decorated permutation</td><td><span class="math" data-tex="\widetilde{\pi}_G(i) = j">π̃_G(i) = j</span> when the trip starting at <span class="math" data-tex="i">i</span> ends at <span class="math" data-tex="j">j</span> (FWZ Def 7.1.20). White lollipop at <span class="math" data-tex="i">i</span>: <span class="math" data-tex="\overline{i}">i̅</span> (FWZ), <span class="math" data-tex="\mathrm{col}(i) = -1">col(i) = -1</span> (OPS). Black lollipop: <span class="math" data-tex="\underline{i}">i̲</span>, <span class="math" data-tex="\mathrm{col}(i) = +1">col(i) = +1</span>.</td></tr><tr><td>Face labels</td><td>Target labels: <span class="math" data-tex="i">i</span> is in the label of a face to the left of strand <span class="math" data-tex="i">i</span> (OPS Def 6.5, FWZ Thm 7.13.16).</td></tr><tr><td>Grassmann necklace</td><td><span class="math" data-tex="I_\ell">I_ℓ</span> is the set of <span class="math" data-tex="\ell">ℓ</span>-anti-excedances (FWZ Lemma 7.13.9), and the label of the boundary face between <span class="math" data-tex="\ell-1">ℓ-1</span> and <span class="math" data-tex="\ell">ℓ</span>.</td></tr><tr><td>Positroid</td><td>FWZ Def 7.13.12–7.13.13 = OPS Def 4.2.</td></tr><tr><td>Equivalence</td><td>Move-equivalence: FWZ Thm 7.1.23. Strong equivalence: FWZ Def 7.13.15.</td></tr><tr><td>Graph from a permutation</td><td>Bridge decomposition, FWZ Def 7.10.1 and Thm 7.10.3.</td></tr></tbody></table>
+<p>Two remarks on the reducedness test. FWZ Def 7.8.2 counts an edge as a &quot;self-intersection&quot; of a trip when the trip uses it in both directions; this only means a crossing when the edge's ends have different colours (Postnikov 2006 calls such an edge essential), and that is how the program reads it. Also, FWZ Thm 7.8.5 leaves out a fourth condition of Postnikov 2006 Thm 13.2: a trip from a boundary vertex back to itself must go around a lollipop. OPS include it in their condition (2), and so does the program.</p>
+<h2 id="mouse-and-keyboard">11. Mouse and keyboard</h2>
+<table><thead><tr><th>Action</th><th>How</th></tr></thead><tbody><tr><td>Pan</td><td>drag empty space or the inside of a disk; or middle-drag; or hold Space and drag</td></tr><tr><td>Zoom</td><td>mouse wheel or pinch; + and − keys; F fits everything on screen</td></tr><tr><td>New graph</td><td>Edit &gt; New empty graph, or right-click empty space</td></tr><tr><td>Move or resize a graph</td><td>drag its title tab; drag the handle at its lower right</td></tr><tr><td>Rename</td><td>click the title</td></tr><tr><td>Delete, duplicate, TikZ, save one graph</td><td>right-click the title tab</td></tr><tr><td>Add a boundary vertex</td><td>right-click the circle</td></tr><tr><td>Change the labelling</td><td>drag a label number around the circle</td></tr><tr><td>Add an internal vertex</td><td>right-click inside the disk</td></tr><tr><td>Change colour</td><td>click the vertex</td></tr><tr><td>Add an edge</td><td>drag from a vertex to another vertex (or to empty space, or to the circle)</td></tr><tr><td>Move a vertex, bend an edge</td><td>Shift+drag</td></tr><tr><td>Delete a vertex or edge</td><td>point and press Delete, or right-click</td></tr><tr><td>Moves</td><td>hold 1, 2 or 3, point, click; or click the mode buttons</td></tr><tr><td>Undo, redo</td><td>Ctrl+Z; Ctrl+Shift+Z or Ctrl+Y</td></tr><tr><td>Save, open</td><td>Ctrl+S; Ctrl+O</td></tr><tr><td>Leave a mode, cancel a drag, close a menu</td><td>Esc</td></tr><tr><td>Console</td><td>Enter runs; ↑ ↓ history; Tab completes</td></tr></tbody></table>
+<p><strong>Help &gt; Mouse and keyboard</strong> shows this table in the program.</p>
+<h2 id="when-something-does-not-work">12. When something does not work</h2>
+<ul><li><strong>Pressing 1, 2, 3 or Delete types into the console.</strong> Click on the canvas first, so that the console no longer has the keyboard.</li>
+<li><strong>&quot;Not a plabic graph yet&quot;</strong> in the status bar: it says what is missing, for example a boundary vertex without an edge. Commands such as <code>decperm</code> need a complete graph.</li>
+<li><strong>&quot;Edges cross&quot;</strong>: the picture has crossing edges (ringed in red), so its plabic graph cannot be read off. Undo, or Shift+drag vertices and edges until nothing crosses.</li>
+<li><strong>A move is refused</strong>: the status bar gives the reason; often there is no room in the current drawing. Try <strong>Tidy layout</strong> (right-click the tab).</li>
+<li><strong>Nothing appears after Open</strong>: the file may have a mistake; the status bar says what and where. Section 8 links to the file format.</li>
+<li><strong>The browser does not keep my work</strong>: some private-browsing windows do not allow saving. Use File &gt; Save workspace.</li></ul>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script>
+  // typeset the maths if KaTeX loaded (it needs an internet connection); otherwise the plain text stays
+  if (window.katex) {
+    document.querySelectorAll('.math').forEach(function (el) {
+      try { katex.render(el.getAttribute('data-tex'), el, { throwOnError: false }); } catch (e) {}
+    });
+  }
+</script>
+</body>
+</html>

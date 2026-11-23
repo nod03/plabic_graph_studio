@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plabic Graph Studio file format</title>
+<style>
+:root { --bg: #ffffff; --text: #1f1f1f; --muted: #5f5f5a; --line: #dcdcd6; --code: #f4f4f1; --accent: #2f6fdb; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161616; --text: #e8e8e4; --muted: #a5a5a0; --line: #3a3a37; --code: #222220; --accent: #7fb3ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 16px 0 12px; }
+h2 { font-size: 22px; margin: 40px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+a { color: var(--accent); }
+code { font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--code); padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+pre code { padding: 0; background: none; }
+table { border-collapse: collapse; margin: 12px 0; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+td:first-child { white-space: nowrap; }
+figure { margin: 18px 0; }
+img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+li { margin: 4px 0; }
+.top { font-size: 14px; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<main>
+<p class="top"><a href="manual.html">User manual</a> · <a href="file_format.html">File format</a> · <a href="../index.html">Open the program</a></p>
+<h1 id="plabic-graph-studio-file-format-version-1">Plabic Graph Studio file format (version 1)</h1>
+<p>Graph files are plain JSON text (UTF-8, extension <code>.json</code>), so people, other programs and other Claude threads can read and write them. The app saves them with <strong>File &gt; Save workspace</strong> and <strong>File &gt; Save selected graph</strong>, and reads them with <strong>File &gt; Open</strong> or <strong>File &gt; Import</strong>. The command-line tool <code>cli/pgs.js</code> reads and writes the same files.</p>
+<h2 id="a-file">A file</h2>
+<p>A file holds a list of graphs:</p>
+<pre><code>{
+  &quot;format&quot;: &quot;plabic-graph-studio&quot;,
+  &quot;version&quot;: 1,
+  &quot;graphs&quot;: [ GRAPH, GRAPH, ... ],
+  &quot;view&quot;: {&quot;x&quot;: 640, &quot;y&quot;: 380, &quot;zoom&quot;: 1}
+}</code></pre>
+<ul><li><code>format</code> and <code>version</code> identify the file. They are optional when reading.</li>
+<li><code>graphs</code> is the list of graphs (see below).</li>
+<li><code>view</code> is optional: the app's pan and zoom when the file was saved.</li></ul>
+<p>A file may also be a single <code>GRAPH</code> object on its own.</p>
+<h2 id="a-graph">A graph</h2>
+<p>This is FWZ Figure 7.1(a) (the file <code>examples/fwz_fig_7_1a.json</code>, shortened):</p>
+<pre><code>{
+  &quot;title&quot;: &quot;FWZ_Fig_7.1a&quot;,
+  &quot;boundary&quot;: [
+    {&quot;id&quot;: &quot;b1&quot;, &quot;angle&quot;: 117},
+    {&quot;id&quot;: &quot;b2&quot;, &quot;angle&quot;: 62.6},
+    {&quot;id&quot;: &quot;b3&quot;, &quot;angle&quot;: -42.9},
+    {&quot;id&quot;: &quot;b4&quot;, &quot;angle&quot;: -90},
+    {&quot;id&quot;: &quot;b5&quot;, &quot;angle&quot;: -137}
+  ],
+  &quot;vertices&quot;: [
+    {&quot;id&quot;: &quot;v1&quot;, &quot;colour&quot;: &quot;white&quot;, &quot;x&quot;: -0.252, &quot;y&quot;: 0.588},
+    {&quot;id&quot;: &quot;v2&quot;, &quot;colour&quot;: &quot;black&quot;, &quot;x&quot;: 0.252, &quot;y&quot;: 0.588},
+    {&quot;id&quot;: &quot;v3&quot;, &quot;colour&quot;: &quot;white&quot;, &quot;x&quot;: 0.252, &quot;y&quot;: 0.08}
+  ],
+  &quot;edges&quot;: [
+    [&quot;b1&quot;, &quot;v1&quot;],
+    [&quot;v1&quot;, &quot;v2&quot;],
+    [&quot;v2&quot;, &quot;v3&quot;]
+  ],
+  &quot;canvas&quot;: {&quot;x&quot;: 0, &quot;y&quot;: 0, &quot;r&quot;: 189},
+  &quot;show&quot;: {&quot;edges&quot;: true, &quot;strands&quot;: true, &quot;faceLabels&quot;: false}
+}</code></pre>
+<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>title</code></td><td>The graph's name. Console commands refer to graphs by title, so titles should be different from each other (the program adds <code>_2</code>, <code>_3</code>, ... to repeated titles).</td></tr><tr><td><code>boundary</code></td><td>The boundary vertices <strong>in label order</strong> <span class="math" data-tex="1, 2, \dots, n">1, 2, …, n</span>. Each entry has an <code>id</code> (any string not used by another vertex of the graph; the program writes <code>b1</code>, ..., <code>bn</code>) and an <code>angle</code> in degrees, measured anticlockwise from the positive <span class="math" data-tex="x">x</span>-axis as usual in maths. The labels must run <strong>clockwise</strong> (FWZ Def 7.1.1), so the angles decrease along the list (modulo 360). Instead of a list you may write a number, <code>&quot;boundary&quot;: 6</code>; then the vertices are <code>b1</code>, ..., <code>b6</code>, evenly spaced, with <code>b1</code> just clockwise of the top of the circle. An entry may leave out its <code>angle</code>, and then it gets the same evenly spaced position.</td></tr><tr><td><code>vertices</code></td><td>The internal vertices: an <code>id</code> (any string; the app uses <code>v1</code>, <code>v2</code>, ...), a <code>colour</code> (<code>&quot;white&quot;</code> or <code>&quot;black&quot;</code>), and a position <code>x</code>, <code>y</code> inside the unit disk (<span class="math" data-tex="x^2 + y^2 &lt; 1">x^2 + y^2 &lt; 1</span>), with <span class="math" data-tex="y">y</span> pointing <strong>up</strong>.</td></tr><tr><td><code>edges</code></td><td>Each edge is a list <code>[u, v]</code> of two vertex ids, or <code>[u, v, bends]</code> where <code>bends</code> is a list of points <code>[[x, y], ...]</code> that the edge passes through on its way from <code>u</code> to <code>v</code> (straight lines in between), for example <code>[&quot;v2&quot;, &quot;v3&quot;, [[0.35, 0.33]]]</code>.</td></tr><tr><td><code>canvas</code></td><td>Optional. Where the app draws the disk: centre <code>x</code>, <code>y</code> and radius <code>r</code>, in screen pixels at zoom 1.</td></tr><tr><td><code>show</code></td><td>Optional. The app's visibility settings for the graph (see below).</td></tr></tbody></table>
+<h3 id="rules">Rules</h3>
+<ul><li>Each boundary vertex is in exactly one edge (FWZ Def 7.1.1). Every internal vertex must be joined to the boundary by a path.</li>
+<li><strong>The drawing is the graph.</strong> The cyclic order of the edges around each vertex is read off the positions and bend points, so the drawing must be planar: edges may not cross or touch except at their ends, and no vertex may lie on an edge. Files that break this are read, but the program reports the crossing and does not analyse the graph until it is fixed.</li>
+<li>Two edges between the same pair of vertices need a bend point on at least one of them so they do not overlap. A loop (an edge from a vertex to itself) needs at least two bend points.</li></ul>
+<h3 id="the-show-settings">The <code>show</code> settings</h3>
+<p>All are optional; missing ones take the defaults in brackets.</p>
+<table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>graph</code> (true)</td><td>the graph is shown on the canvas</td></tr><tr><td><code>collapsed</code> (false)</td><td>minimised to its title tab</td></tr><tr><td><code>edges</code> (true)</td><td>edges and internal vertices are drawn</td></tr><tr><td><code>strands</code> (true)</td><td>strands are drawn</td></tr><tr><td><code>strandOff</code> ({})</td><td>e.g. <code>{&quot;2&quot;: true}</code> hides strand 2</td></tr><tr><td><code>labels</code> (true)</td><td>boundary labels are drawn</td></tr><tr><td><code>faceLabels</code> (false)</td><td>face labels are drawn</td></tr><tr><td><code>regions</code> (false)</td><td>regions are shaded</td></tr><tr><td><code>regionOn</code> ({})</td><td>e.g. <code>{&quot;1&quot;: true, &quot;4&quot;: true}</code> shades the regions to the left of strands 1 and 4</td></tr></tbody></table>
+<h2 id="graphs-without-coordinates">Graphs without coordinates</h2>
+<p>A program that knows the combinatorics but not a drawing can leave out the coordinates. Then <strong>every</strong> internal vertex lists its neighbours in clockwise order in <code>around</code> (a neighbour joined by two edges appears twice), and the program works out a drawing (a Tutte embedding with the boundary on the circle). The <code>edges</code> list is still needed. This is the square graph of the top cell of <span class="math" data-tex="\mathrm{Gr}(2,4)">Gr(2,4)</span> (the file <code>examples/square_no_coordinates.json</code>):</p>
+<pre><code>{
+  &quot;format&quot;: &quot;plabic-graph-studio&quot;,
+  &quot;version&quot;: 1,
+  &quot;graphs&quot;: [
+    {
+      &quot;title&quot;: &quot;square_no_coordinates&quot;,
+      &quot;boundary&quot;: 4,
+      &quot;vertices&quot;: [
+        {&quot;id&quot;: &quot;v1&quot;, &quot;colour&quot;: &quot;white&quot;, &quot;around&quot;: [&quot;b4&quot;, &quot;v2&quot;, &quot;v4&quot;]},
+        {&quot;id&quot;: &quot;v2&quot;, &quot;colour&quot;: &quot;black&quot;, &quot;around&quot;: [&quot;b1&quot;, &quot;v3&quot;, &quot;v1&quot;]},
+        {&quot;id&quot;: &quot;v3&quot;, &quot;colour&quot;: &quot;white&quot;, &quot;around&quot;: [&quot;b2&quot;, &quot;v4&quot;, &quot;v2&quot;]},
+        {&quot;id&quot;: &quot;v4&quot;, &quot;colour&quot;: &quot;black&quot;, &quot;around&quot;: [&quot;b3&quot;, &quot;v1&quot;, &quot;v3&quot;]}
+      ],
+      &quot;edges&quot;: [
+        [&quot;b1&quot;, &quot;v2&quot;], [&quot;b2&quot;, &quot;v3&quot;], [&quot;b3&quot;, &quot;v4&quot;], [&quot;b4&quot;, &quot;v1&quot;],
+        [&quot;v1&quot;, &quot;v2&quot;], [&quot;v2&quot;, &quot;v3&quot;], [&quot;v3&quot;, &quot;v4&quot;], [&quot;v4&quot;, &quot;v1&quot;]
+      ]
+    }
+  ]
+}</code></pre>
+<p>Here <code>b1</code>, ..., <code>b4</code> sit at the top right, bottom right, bottom left and top left. The order of a list only matters up to rotation, so <code>[&quot;v2&quot;, &quot;v4&quot;, &quot;b4&quot;]</code> means the same as <code>[&quot;b4&quot;, &quot;v2&quot;, &quot;v4&quot;]</code>. When the program saves the graph again it writes coordinates.</p>
+<h2 id="decorated-permutations-in-text">Decorated permutations in text</h2>
+<p>Commands such as <code>graphfrom_decperm</code> and <code>necklace</code> take a decorated permutation in one-line notation, for example <code>(3,4,5,1,2,6w)</code>. A fixed point is followed by <code>w</code> for a white lollipop (written with an overline, FWZ; <span class="math" data-tex="\mathrm{col}(i) = -1">col(i) = -1</span> in OPS) or <code>b</code> for a black lollipop (underline; <span class="math" data-tex="\mathrm{col}(i) = +1">col(i) = +1</span>). <code>\overline{6}</code> and <code>\underline{6}</code> are also accepted.</p>
+<h2 id="using-the-files-from-another-program">Using the files from another program</h2>
+<p>From the command line (Node.js 18 or later, no installation needed):</p>
+<pre><code>node cli/pgs.js examples/fwz_chapter7.json list
+node cli/pgs.js examples/fwz_chapter7.json -e &quot;isreduced FWZ_Fig_7.55&quot; -e &quot;facelabels FWZ_Fig_7.55&quot;
+node cli/pgs.js -e &quot;graphfrom_decperm (3,4,5,1,2,6w) my_graph&quot; -o my_graph.json
+node cli/pgs.js my_graph.json tikz my_graph &gt; my_graph.tex</code></pre>
+<p><code>node cli/pgs.js --help</code> lists the options. With no command, <code>cli/pgs.js</code> reads commands from standard input, one per line, like the app's console.</p>
+<p>From JavaScript (Node.js):</p>
+<pre><code>const PGS = require('./js/core/node.js');
+const text = require('fs').readFileSync('examples/fwz_fig_7_1a.json', 'utf8');
+const g = PGS.model.parseFile(text).graphs[0];
+const A = PGS.analysis.analyse(g);
+console.log(A.valid, A.red.reduced, PGS.perm.format(A.decperm));
+console.log(PGS.analysis.labelCollection(A)); // the face labels</code></pre>
+<p>A checklist for writing a file by hand or from another program:</p>
+<ol><li>Boundary vertices in label order, angles decreasing (clockwise).</li>
+<li>Internal vertex ids different from the boundary ids; colours <code>white</code> or <code>black</code>.</li>
+<li>One edge at each boundary vertex.</li>
+<li>Either coordinates for every internal vertex and no crossing edges, or <code>around</code> lists for every internal vertex.</li>
+<li>Check it with <code>node cli/pgs.js FILE.json list</code>.</li></ol>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script>
+  // typeset the maths if KaTeX loaded (it needs an internet connection); otherwise the plain text stays
+  if (window.katex) {
+    document.querySelectorAll('.math').forEach(function (el) {
+      try { katex.render(el.getAttribute('data-tex'), el, { throwOnError: false }); } catch (e) {}
+    });
+  }
+</script>
+</body>
+</html>

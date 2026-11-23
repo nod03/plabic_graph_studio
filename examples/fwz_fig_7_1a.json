@@ -1,0 +1,53 @@
+{
+  "format": "plabic-graph-studio",
+  "version": 1,
+  "graphs": [
+    {
+      "title": "FWZ_Fig_7.1a",
+      "boundary": [
+        {"id":"b1","angle":117},
+        {"id":"b2","angle":62.6},
+        {"id":"b3","angle":-42.9},
+        {"id":"b4","angle":-90},
+        {"id":"b5","angle":-137}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"white","x":-0.252,"y":0.588},
+        {"id":"v2","colour":"black","x":0.252,"y":0.588},
+        {"id":"v3","colour":"white","x":0.252,"y":0.08},
+        {"id":"v4","colour":"black","x":-0.252,"y":0.08},
+        {"id":"v5","colour":"white","x":-0.412,"y":-0.332},
+        {"id":"v6","colour":"white","x":0.412,"y":-0.332},
+        {"id":"v7","colour":"black","x":0,"y":-0.58}
+      ],
+      "edges": [
+        ["b1","v1"],
+        ["b2","v2"],
+        ["v1","v2"],
+        ["v2","v3"],
+        ["v3","v4"],
+        ["v4","v1"],
+        ["v4","v5"],
+        ["v3","v6"],
+        ["v5","v7"],
+        ["v6","v7"],
+        ["v5","b5"],
+        ["v6","b3"],
+        ["v7","b4"]
+      ],
+      "canvas": {"x":0,"y":0,"r":189},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    }
+  ]
+}
