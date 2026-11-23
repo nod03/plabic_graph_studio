@@ -8,8 +8,42 @@
   --accent: #2f6fdb;
   --ok: #2a9d3f;
   --bad: #d43a2f;
+  --accent-text: #2f6fdb;
+  --hover: #e8eefb;
+  --button: #fafafa;
+  --disabled: #aaaaaa;
   --menu-h: 32px;
   --status-h: 26px;
+}
+
+/* night modes (View > Night mode): darker panels; the canvas colours are set in js/ui/canvas.js */
+body.theme-grey {
+  color-scheme: dark;
+  --bg: #3a3b3d;
+  --panel: #2b2c2e;
+  --line: #4d4f52;
+  --text: #e6e6e3;
+  --muted: #a9a9a5;
+  --accent-text: #8ab4ff;
+  --ok: #6cc77d;
+  --bad: #ff8a80;
+  --hover: #3d4656;
+  --button: #3a3b3d;
+  --disabled: #77787a;
+}
+body.theme-tan {
+  color-scheme: dark;
+  --bg: #4b3f31;
+  --panel: #362d23;
+  --line: #5e4f3e;
+  --text: #efe5d4;
+  --muted: #bcab92;
+  --accent-text: #8ab4ff;
+  --ok: #7fcf8a;
+  --bad: #ff8a80;
+  --hover: #4f4334;
+  --button: #4b3f31;
+  --disabled: #85765f;
 }
 
 * { box-sizing: border-box; }
@@ -41,7 +75,7 @@ html, body {
   align-items: center;
   cursor: default;
 }
-.menu-button:hover, .menu-button.open { background: #e8eefb; }
+.menu-button:hover, .menu-button.open { background: var(--hover); }
 #modebar {
   margin-left: auto;
   display: flex;
@@ -54,7 +88,8 @@ html, body {
   font: inherit;
   font-size: 12px;
   border: 1px solid var(--line);
-  background: #fafafa;
+  background: var(--button);
+  color: var(--text);
   border-radius: 4px;
   padding: 2px 8px;
   cursor: pointer;
@@ -81,8 +116,8 @@ html, body {
   cursor: default;
   white-space: nowrap;
 }
-.dropdown .item:hover { background: #e8eefb; }
-.dropdown .item.disabled { color: #aaa; }
+.dropdown .item:hover { background: var(--hover); }
+.dropdown .item.disabled { color: var(--disabled); }
 .dropdown .item.disabled:hover { background: none; }
 .dropdown .item .key { color: var(--muted); font-size: 12px; }
 .dropdown .sep { height: 1px; background: var(--line); margin: 4px 0; }
@@ -174,7 +209,7 @@ html, body {
 .vis-row .twisty.empty { cursor: default; }
 .vis-row .name { overflow: hidden; text-overflow: ellipsis; }
 .vis-row.graph-row .name { font-weight: 600; cursor: pointer; }
-.vis-row.graph-row.selected .name { color: var(--accent); }
+.vis-row.graph-row.selected .name { color: var(--accent-text); }
 .vis-sub { padding-left: 20px; }
 .swatch { display: inline-block; width: 18px; height: 4px; border-radius: 2px; }
 .vis-empty { color: var(--muted); font-size: 13px; }
