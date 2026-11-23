@@ -1,0 +1,37 @@
+{
+  "format": "plabic-graph-studio",
+  "version": 1,
+  "graphs": [
+    {
+      "title": "FWZ_Fig_7.55",
+      "boundary": [
+        {"id":"b1","angle":116.8},
+        {"id":"b2","angle":62.8},
+        {"id":"b3","angle":7.4},
+        {"id":"b4","angle":-43},
+        {"id":"b5","angle":-90},
+        {"id":"b6","angle":-137.5}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"white","x":-0.408,"y":0.076},
+        {"id":"v2","colour":"black","x":0.252,"y":-0.336},
+        {"id":"v3","colour":"black","x":0.252,"y":0.572},
+        {"id":"v4","colour":"white","x":0.588,"y":0.128}
+      ],
+      "edges": [["b1","v1"],["b6","v1"],["v1","v2"],["v2","b4"],["v2","b5"],["b2","v3"],["b3","v4"]],
+      "canvas": {"x":0,"y":0,"r":168},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    }
+  ]
+}

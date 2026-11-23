@@ -1,0 +1,283 @@
+{
+  "format": "plabic-graph-studio",
+  "version": 1,
+  "graphs": [
+    {
+      "title": "FWZ_Fig_7.1a",
+      "boundary": [
+        {"id":"b1","angle":117},
+        {"id":"b2","angle":62.6},
+        {"id":"b3","angle":-42.9},
+        {"id":"b4","angle":-90},
+        {"id":"b5","angle":-137}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"white","x":-0.252,"y":0.588},
+        {"id":"v2","colour":"black","x":0.252,"y":0.588},
+        {"id":"v3","colour":"white","x":0.252,"y":0.08},
+        {"id":"v4","colour":"black","x":-0.252,"y":0.08},
+        {"id":"v5","colour":"white","x":-0.412,"y":-0.332},
+        {"id":"v6","colour":"white","x":0.412,"y":-0.332},
+        {"id":"v7","colour":"black","x":0,"y":-0.58}
+      ],
+      "edges": [
+        ["b1","v1"],
+        ["b2","v2"],
+        ["v1","v2"],
+        ["v2","v3"],
+        ["v3","v4"],
+        ["v4","v1"],
+        ["v4","v5"],
+        ["v3","v6"],
+        ["v5","v7"],
+        ["v6","v7"],
+        ["v5","b5"],
+        ["v6","b3"],
+        ["v7","b4"]
+      ],
+      "canvas": {"x":0,"y":0,"r":189},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    },
+    {
+      "title": "FWZ_Fig_7.1b",
+      "boundary": [
+        {"id":"b1","angle":117},
+        {"id":"b2","angle":62.6},
+        {"id":"b3","angle":-42.9},
+        {"id":"b4","angle":-90},
+        {"id":"b5","angle":-137},
+        {"id":"b6","angle":180}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"white","x":-0.252,"y":0.588},
+        {"id":"v2","colour":"black","x":0.252,"y":0.588},
+        {"id":"v3","colour":"white","x":0.252,"y":0.08},
+        {"id":"v4","colour":"black","x":-0.252,"y":0.08},
+        {"id":"v5","colour":"white","x":-0.412,"y":-0.332},
+        {"id":"v6","colour":"white","x":0.412,"y":-0.332},
+        {"id":"v7","colour":"black","x":0,"y":-0.58},
+        {"id":"v8","colour":"white","x":-0.75,"y":0}
+      ],
+      "edges": [
+        ["b1","v1"],
+        ["b2","v2"],
+        ["v1","v2"],
+        ["v2","v3"],
+        ["v3","v4"],
+        ["v4","v1"],
+        ["v4","v5"],
+        ["v3","v6"],
+        ["v5","v7"],
+        ["v6","v7"],
+        ["v5","b5"],
+        ["v6","b3"],
+        ["v7","b4"],
+        ["b6","v8"]
+      ],
+      "canvas": {"x":475,"y":0,"r":196},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    },
+    {
+      "title": "FWZ_Fig_7.6b",
+      "boundary": [
+        {"id":"b1","angle":117.3},
+        {"id":"b2","angle":63.1},
+        {"id":"b3","angle":-43},
+        {"id":"b4","angle":-90},
+        {"id":"b5","angle":-137.1},
+        {"id":"b6","angle":180}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"black","x":-0.253,"y":0.582},
+        {"id":"v2","colour":"white","x":0.249,"y":0.582},
+        {"id":"v3","colour":"white","x":0.249,"y":0.084},
+        {"id":"v4","colour":"white","x":-0.253,"y":-0.169},
+        {"id":"v5","colour":"black","x":0,"y":-0.169},
+        {"id":"v6","colour":"black","x":0.414,"y":-0.333},
+        {"id":"v7","colour":"white","x":0,"y":-0.582},
+        {"id":"v8","colour":"white","x":-0.751,"y":0}
+      ],
+      "edges": [
+        ["b1","v1"],
+        ["b2","v2"],
+        ["v1","v2"],
+        ["v2","v3"],
+        ["v1","v4"],
+        ["v4","v5"],
+        ["v5","v3"],
+        ["v3","v6"],
+        ["v5","v7"],
+        ["v7","v6"],
+        ["v6","b3"],
+        ["v7","b4"],
+        ["v4","b5"],
+        ["b6","v8"]
+      ],
+      "canvas": {"x":957,"y":0,"r":196},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    },
+    {
+      "title": "FWZ_Fig_7.55",
+      "boundary": [
+        {"id":"b1","angle":116.8},
+        {"id":"b2","angle":62.8},
+        {"id":"b3","angle":7.4},
+        {"id":"b4","angle":-43},
+        {"id":"b5","angle":-90},
+        {"id":"b6","angle":-137.5}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"white","x":-0.408,"y":0.076},
+        {"id":"v2","colour":"black","x":0.252,"y":-0.336},
+        {"id":"v3","colour":"black","x":0.252,"y":0.572},
+        {"id":"v4","colour":"white","x":0.588,"y":0.128}
+      ],
+      "edges": [["b1","v1"],["b6","v1"],["v1","v2"],["v2","b4"],["v2","b5"],["b2","v3"],["b3","v4"]],
+      "canvas": {"x":1411,"y":0,"r":168},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    },
+    {
+      "title": "square_Gr24",
+      "boundary": [
+        {"id":"b1","angle":45},
+        {"id":"b2","angle":-45},
+        {"id":"b3","angle":-135},
+        {"id":"b4","angle":135}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"white","x":-0.3,"y":0.3},
+        {"id":"v2","colour":"black","x":0.3,"y":0.3},
+        {"id":"v3","colour":"white","x":0.3,"y":-0.3},
+        {"id":"v4","colour":"black","x":-0.3,"y":-0.3}
+      ],
+      "edges": [
+        ["b1","v2"],
+        ["b2","v3"],
+        ["b3","v4"],
+        ["b4","v1"],
+        ["v1","v2"],
+        ["v2","v3"],
+        ["v3","v4"],
+        ["v4","v1"]
+      ],
+      "canvas": {"x":1837,"y":0,"r":168},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    },
+    {
+      "title": "top_cell_Gr36",
+      "boundary": [
+        {"id":"b1","angle":60},
+        {"id":"b2","angle":0},
+        {"id":"b3","angle":-60},
+        {"id":"b4","angle":-120},
+        {"id":"b5","angle":180},
+        {"id":"b6","angle":120}
+      ],
+      "vertices": [
+        {"id":"v1","colour":"white","x":0.272145,"y":0.335216},
+        {"id":"v2","colour":"black","x":0.442639,"y":0.062026},
+        {"id":"v3","colour":"white","x":0.243731,"y":-0.094079},
+        {"id":"v4","colour":"black","x":0.171435,"y":-0.357851},
+        {"id":"v5","colour":"white","x":0.074297,"y":0.273313},
+        {"id":"v6","colour":"black","x":0.073942,"y":0.053114},
+        {"id":"v7","colour":"white","x":-0.171435,"y":-0.357851},
+        {"id":"v9","colour":"white","x":-0.073942,"y":0.053114},
+        {"id":"v10","colour":"black","x":-0.243731,"y":-0.094079},
+        {"id":"v12","colour":"black","x":-0.074297,"y":0.273313},
+        {"id":"v13","colour":"white","x":-0.442639,"y":0.062026},
+        {"id":"v16","colour":"black","x":-0.272145,"y":0.335216}
+      ],
+      "edges": [
+        ["b1","v1"],
+        ["b2","v2"],
+        ["v1","v2"],
+        ["v2","v3"],
+        ["b3","v4"],
+        ["v3","v4"],
+        ["v1","v5"],
+        ["v3","v6"],
+        ["v5","v6"],
+        ["v4","v7"],
+        ["v6","v9"],
+        ["v7","v10"],
+        ["v9","v10"],
+        ["v9","v12"],
+        ["v10","v13"],
+        ["v13","v16"],
+        ["v5","v12"],
+        ["v12","v16"],
+        ["b4","v7"],
+        ["b5","v13"],
+        ["b6","v16"]
+      ],
+      "canvas": {"x":2319,"y":0,"r":224},
+      "show": {
+        "graph": true,
+        "collapsed": false,
+        "edges": true,
+        "strands": true,
+        "strandOff": {},
+        "labels": true,
+        "faceLabels": false,
+        "regions": false,
+        "regionOn": {},
+        "open": {"graph":true,"strands":false,"regions":false}
+      }
+    }
+  ]
+}
