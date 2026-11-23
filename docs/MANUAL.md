@@ -126,7 +126,7 @@ cell of $\mathrm{Gr}(2,4)$, and the top cell of $\mathrm{Gr}(3,6)$.
 
 **Strands** are on by default, each in its own colour (the colour next to
 "strand $i$" in the Visibility window). Strand $i$ is the trip that **ends**
-at boundary vertex $i$; its arrow points the way it travels. Trips turn
+at boundary vertex $i$, and its arrowhead sits there. Trips turn
 maximally right at black vertices and maximally left at white ones (FWZ Def
 7.1.8). They are drawn as in OPS Def 6.2: the two strands along an edge cross
 at its midpoint when its ends have different colours, and run side by side

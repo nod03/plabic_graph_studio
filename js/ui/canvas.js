@@ -316,7 +316,12 @@
   function drawStrands(parent, g, A, D, st) {
     const sh = g.show;
     const grp = el('g', { fill: 'none', 'stroke-width': st.strandW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent);
-    const ah = Math.max(3.4 * st.strandW, 0.012);
+    // arrowheads: stealth-shaped, at the end of each strand (where it reaches
+    // its boundary vertex); a closed strand has no end, so its arrow is halfway
+    const ah = Math.max(3.6 * st.strandW, 0.013);
+    const len = 1.5 * ah;
+    const halfW = 0.65 * ah;
+    const head = (tip, dvec) => SG.arrowHead(tip, dvec, len, halfW);
     for (const T of A.trips) {
       if (T.kind === 'oneway' && sh.strandOff[T.to]) continue;
       let pts = D.strands[T.id];
@@ -330,19 +335,18 @@
       }
       if (pts.length < 2) continue;
       const colour = T.kind === 'oneway' ? U.strandColour(T.to) : '#555555';
+      const end = T.kind === 'oneway' ? SG.arrowAtEnd(pts, 0.55 * st.vr, len) : null;
       el('path', {
-        d: pathD(pts), stroke: colour,
+        d: pathD(end ? end.trimmed : pts), stroke: colour,
         'stroke-dasharray': T.kind === 'round' ? f4(4 * st.strandW) + ' ' + f4(3 * st.strandW) : null,
       }, grp);
-      const ar = SG.arrowAt(pts, 0.5);
-      const p = ar.point;
-      const dvec = ar.dir;
-      const n = G.leftNormal(dvec);
-      const tip = G.add(p, G.mul(dvec, ah * 0.7));
-      const b0 = G.sub(p, G.mul(dvec, ah * 0.7));
-      const q1 = G.add(b0, G.mul(n, ah * 0.5));
-      const q2 = G.sub(b0, G.mul(n, ah * 0.5));
-      el('path', { d: pathD([tip, q1, q2], true), fill: colour, stroke: 'none' }, grp);
+      let shape;
+      if (end) shape = head(end.tip, end.dir);
+      else {
+        const ar = SG.arrowAt(pts, 0.5);
+        shape = head(G.add(ar.point, G.mul(ar.dir, len / 2)), ar.dir);
+      }
+      el('path', { d: pathD(shape, true), fill: colour, stroke: colour, 'stroke-width': f4(0.25 * st.strandW) }, grp);
     }
   }
 
