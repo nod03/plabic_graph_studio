@@ -1,0 +1,36 @@
+# Strand animations (Manim)
+
+`strand_animation.py` makes a video of a plabic graph in which each strand
+travels from its start point to its end point on the boundary, one at a time,
+each in its own colour. It uses [Manim Community](https://github.com/ManimCommunity/manim/).
+
+The strands come from the app's own engine (through `export_strands.js`), so
+they follow the same rules and colours as Plabic Graph Studio: a trip turns
+(maximally) right at a black vertex and left at a white vertex (FWZ Ch. 7),
+and strand $i$ is the trip that ends at boundary vertex $i$. The caption
+$a \to b$ means the trip that starts at $a$ and ends at $b$, so $b = \pi(a)$
+for the decorated permutation $\pi$ shown at the end.
+
+## Running it
+
+You need Python 3, Manim and Node.js 18 or later.
+
+1. Install Manim once: follow <https://docs.manim.community/en/stable/installation.html>
+   (on a Mac: `brew install py3cairo ffmpeg pango pkg-config`, then
+   `pip install manim`). LaTeX is not needed.
+2. From the repository folder, run
+
+   ```
+   manim -qm animations/strand_animation.py StrandAnimation
+   ```
+
+   This animates FWZ Figure 7.1(a). The video appears under `media/videos/`.
+   `-ql` is quicker and rougher, `-qh` is full HD.
+3. Any other graph file works, including ones saved from the app:
+
+   ```
+   PGS_FILE=examples/top_cell_gr36.json manim -qh animations/strand_animation.py StrandAnimation
+   ```
+
+   If the file holds several graphs, pick one by title with `PGS_GRAPH=...`
+   (the first graph is used otherwise).
