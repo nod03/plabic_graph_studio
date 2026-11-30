@@ -28,8 +28,8 @@ from pathlib import Path
 
 import numpy as np
 from manim import (
-    UP, AnimationGroup, Circle, Create, Dot, FadeIn, FadeOut, RoundedRectangle,
-    Scene, Text, VGroup, VMobject, config, Wait,
+    UP, AnimationGroup, Circle, Dot, FadeIn, FadeOut, Rectangle,
+    Scene, Text, VGroup, VMobject, config,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -46,6 +46,11 @@ EDGE_W = 5
 VERTEX_R = 0.13
 
 config.background_color = BACKGROUND
+# square video (1080 x 1080 at -qh), 8 x 8 scene units
+config.pixel_height = config.pixel_height
+config.pixel_width = config.pixel_height
+config.frame_height = 8.0
+config.frame_width = 8.0
 
 
 def sc(p):
@@ -114,27 +119,29 @@ class MovesAndReductions(Scene):
             pts += list(self.edges[k].get_points())
         pts = np.array(pts)
         lo, hi = pts.min(axis=0) - pad, pts.max(axis=0) + pad
-        box = RoundedRectangle(
-            width=hi[0] - lo[0], height=hi[1] - lo[1], corner_radius=min(0.35, (hi[1] - lo[1]) / 2),
+        box = Rectangle(
+            width=hi[0] - lo[0], height=hi[1] - lo[1],
             stroke_color=colour, stroke_width=4, fill_color=colour, fill_opacity=0.18,
         ).move_to((lo + hi) / 2)
         box.set_z_index(0)
-        label = Text(title, font_size=40, color=colour, weight="BOLD").move_to(UP * 3.45)
-        anims = [FadeIn(box), FadeIn(label, shift=0.2 * UP)]
+        label = Text(title, font_size=28, color=colour, weight="BOLD").move_to(UP * 3.4)
+        if label.width > 7.6:  # keep long names inside the square frame
+            label.scale_to_fit_width(7.6)
+        anims = [FadeIn(box), FadeIn(label)]
         anims += [self.edges[k].animate.set_stroke(color=colour) for k in edge_keys]
         anims += [self.dots[v].animate.set_stroke(color=colour, width=5) for v in vids if v not in self.boundary]
         self.play(*anims, run_time=1.0)
         self.wait(0.8)
         return box, label
 
-    def unhighlight(self, box, label, vids=(), edge_keys=()):
+    def unhighlight(self, box, label, vids=(), edge_keys=(), hold=0.3):
         anims = [FadeOut(box), FadeOut(label)]
         anims += [self.edges[k].animate.set_stroke(color=INK) for k in edge_keys if k in self.edges]
         anims += [self.dots[v].animate.set_stroke(color=INK, width=3)
                   for v in vids if v in self.dots and v not in self.boundary]
         self.wait(0.8)
         self.play(*anims, run_time=0.8)
-        self.wait(0.3)
+        self.wait(hold)
 
     def set_colour(self, vid, col):
         return self.dots[vid].animate.set_fill("#ffffff" if col == "white" else INK)
@@ -149,10 +156,8 @@ class MovesAndReductions(Scene):
             self.make_vertex(vid, p, colour.get(vid))
         for a, b, bends in edge_list:
             self.make_edge(a, b, bends)
-        self.play(Create(disk), run_time=0.8)
-        self.play(*[Create(e) for e in self.edges.values()], run_time=1.2)
-        self.play(*[FadeIn(d) for d in self.dots.values()], run_time=0.6)
-        self.add(*self.edges.values(), *self.dots.values())
+        # the graph is there from the first frame
+        self.add(disk, *self.edges.values(), *self.dots.values())
         self.wait(1)
 
         # (M1) square move: switch the colours of the alternating square
@@ -252,5 +257,4 @@ class MovesAndReductions(Scene):
         box, label = self.highlight("(R3) Dipole Reduction", REDUCTION, [dipole, "w"], e, pad=0.32)
         gone = VGroup(self.drop_edge(e[0]), self.dots.pop(dipole), self.dots.pop("w"))
         self.play(FadeOut(gone, scale=0.3), run_time=1.2)
-        self.unhighlight(box, label)
-        self.wait(2)
+        self.unhighlight(box, label, hold=6)  # hold the final graph for 6 seconds
