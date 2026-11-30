@@ -12,6 +12,10 @@ Run from the repository folder (FWZ Figure 7.1(b) by default):
 
 Another graph: PGS_FILE=examples/top_cell_gr36.json manim -qh ...
 (and PGS_GRAPH=title if the file holds several graphs).
+
+PGS_TOGETHER=1 draws all the strands at the same time (they all start
+together and all finish together) instead of one after the other.
+Vertices, edges and strands are drawn thinner on graphs with many vertices.
 """
 import os
 import sys
@@ -39,16 +43,20 @@ class StrandsPlain(Scene):
     def construct(self):
         G = SA.load_graph()
         to = lambda p: SA.to_scene(p, CENTRE)  # noqa: E731
+        together = os.environ.get("PGS_TOGETHER", "") not in ("", "0")
+        # sizes shrink on big graphs (1 for up to ~10 internal vertices)
+        k = float(np.clip(np.sqrt(10 / max(1, len(G["vertices"]))), 0.4, 1.0))
+        vr, edge_w, strand_w = 0.12 * k, 4 * k, max(2.5, 6 * k)
 
         disk = Circle(radius=SA.RADIUS, color="#6b6b6b", stroke_width=2.5).move_to(CENTRE)
-        edges = VGroup(*[SA.polyline(e, CENTRE, SA.INK, 4) for e in G["edges"]])
+        edges = VGroup(*[SA.polyline(e, CENTRE, SA.INK, edge_w) for e in G["edges"]])
         verts = VGroup(*[
-            Dot(to(v["pos"]), radius=0.12,
+            Dot(to(v["pos"]), radius=vr,
                 fill_color="#ffffff" if v["colour"] == "white" else SA.INK,
-                fill_opacity=1, stroke_color=SA.INK, stroke_width=3)
+                fill_opacity=1, stroke_color=SA.INK, stroke_width=3 * k)
             for v in G["vertices"]
         ])
-        bdots = VGroup(*[Dot(to(b["pos"]), radius=0.075, color=SA.INK) for b in G["boundary"]])
+        bdots = VGroup(*[Dot(to(b["pos"]), radius=0.075 * k, color=SA.INK) for b in G["boundary"]])
 
         # the graph is there from the first frame; vertices stay on top of strands
         self.add(disk, edges)
@@ -56,19 +64,30 @@ class StrandsPlain(Scene):
         self.wait(1)
 
         oneway = sorted((s for s in G["strands"] if s["kind"] == "oneway"), key=lambda s: s["from"])
+        pieces = []
         for s in oneway:
             colour = s["colour"]
-            path = SA.polyline(s["points"], CENTRE, colour, 6)
-            head = SA.arrow_head(s["points"], CENTRE, colour)
-            runner = Dot(to(s["points"][0]), radius=0.09, color=colour)
-            self.play(FadeIn(runner, scale=1.6), run_time=0.4)
-            length = max(1.0, path.get_arc_length() / 3.2)
+            path = SA.polyline(s["points"], CENTRE, colour, strand_w)
+            head = SA.arrow_head(s["points"], CENTRE, colour, setback=0.07 * k,
+                                 length=0.26 * max(k, 0.6), half_width=0.12 * max(k, 0.6))
+            runner = Dot(to(s["points"][0]), radius=0.09 * max(k, 0.6), color=colour)
+            pieces.append((path, head, runner))
+
+        def draw(group, run_time):
+            self.play(*[FadeIn(r, scale=1.6) for _, _, r in group], run_time=0.4)
             self.play(
-                Create(path, rate_func=linear),
-                MoveAlongPath(runner, path.copy(), rate_func=linear),
-                run_time=2.2 * length,
+                *[Create(p, rate_func=linear) for p, _, _ in group],
+                *[MoveAlongPath(r, p.copy(), rate_func=linear) for p, _, r in group],
+                run_time=run_time,
             )
-            self.play(FadeOut(runner), FadeIn(head), run_time=0.3)
-            self.wait(0.3)
+            self.play(*[FadeOut(r) for _, _, r in group], *[FadeIn(h) for _, h, _ in group], run_time=0.3)
+
+        if together:
+            longest = max(p.get_arc_length() for p, _, _ in pieces)
+            draw(pieces, 2.2 * max(1.0, longest / 3.2))
+        else:
+            for piece in pieces:
+                draw([piece], 2.2 * max(1.0, piece[0].get_arc_length() / 3.2))
+                self.wait(0.3)
 
         self.wait(6)  # hold the finished picture

@@ -55,8 +55,11 @@ manim -qh animations/moves_and_reductions.py MovesAndReductions
 a `#cccccc` background: the graph is shown from the first frame, the strands
 are drawn one at a time and stay drawn, and the end is held for 6 seconds.
 It uses FWZ Figure 7.1(b) (with the lollipop at 6) unless `PGS_FILE` says
-otherwise.
+otherwise. With `PGS_TOGETHER=1` all the strands are drawn at the same time
+(they start together and finish together). Big graphs get thinner lines and
+smaller vertices automatically.
 
 ```
 manim -qh animations/strands_plain.py StrandsPlain
+PGS_FILE=examples/complicated_gr7_14.json PGS_TOGETHER=1 manim -qh animations/strands_plain.py StrandsPlain
 ```
