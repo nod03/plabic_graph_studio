@@ -8,6 +8,13 @@
  * is the trip that ENDS at boundary vertex i) and get the same colours.
  *
  *   node animations/export_strands.js FILE.json [GRAPH_TITLE] > strands.json
+ *
+ * Environment variables (optional):
+ *   PGS_TIDY=1               apply the app's Edit > Tidy layout first
+ *   PGS_STRAND_OFFSET=0.02   distance of the strands from the edges, in disk
+ *                            units (the disk has radius 1). By default the
+ *                            app's choice: 0.14 x the shortest edge, between
+ *                            0.006 and 0.03.
  */
 'use strict';
 const fs = require('fs');
@@ -27,12 +34,17 @@ if (!g) {
   console.error('no graph called ' + title + '; graphs in the file: ' + graphs.map((h) => h.title).join(', '));
   process.exit(1);
 }
+if (process.env.PGS_TIDY && process.env.PGS_TIDY !== '0' && !PGS.layout.tidy(g)) {
+  console.error('could not tidy the layout of ' + g.title);
+  process.exit(1);
+}
 const A = PGS.analysis.analyse(g);
 if (!A.drawable) {
   console.error('the graph cannot be drawn (see `node cli/pgs.js ' + file + ' list`)');
   process.exit(1);
 }
-const ctx = SG.context(g, A);
+const delta = parseFloat(process.env.PGS_STRAND_OFFSET || '');
+const ctx = SG.context(g, A, delta > 0 ? { delta } : {});
 const C = A.compiled || ctx.C;
 const r4 = (p) => [Math.round(p[0] * 1e4) / 1e4, Math.round(p[1] * 1e4) / 1e4];
 

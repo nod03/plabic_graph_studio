@@ -61,5 +61,15 @@ smaller vertices automatically.
 
 ```
 manim -qh animations/strands_plain.py StrandsPlain
-PGS_FILE=examples/complicated_gr7_14.json PGS_TOGETHER=1 manim -qh animations/strands_plain.py StrandsPlain
+PGS_FILE=examples/complicated_gr7_14_tidy.json PGS_TOGETHER=1 PGS_STRAND_OFFSET=0.015 manim -qh animations/strands_plain.py StrandsPlain
 ```
+
+Two more options work with every strand script:
+
+* `PGS_TIDY=1` applies the app's **Edit > Tidy layout** to the graph first
+  (`examples/complicated_gr7_14_tidy.json` is `complicated_gr7_14.json`
+  tidied this way).
+* `PGS_STRAND_OFFSET=0.015` sets how far the strands run from the edges, in
+  disk units (the disk has radius 1). By default it is the app's choice,
+  $0.14$ times the shortest edge, between $0.006$ and $0.03$, which can be
+  very close on big graphs.
