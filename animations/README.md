@@ -48,3 +48,15 @@ happens. The starting graph is built so that each step sets up the next one
 ```
 manim -qh animations/moves_and_reductions.py MovesAndReductions
 ```
+
+## Strands without text
+
+`strands_plain.py` is a square, text-free version of the strand animation on
+a `#cccccc` background: the graph is shown from the first frame, the strands
+are drawn one at a time and stay drawn, and the end is held for 6 seconds.
+It uses FWZ Figure 7.1(b) (with the lollipop at 6) unless `PGS_FILE` says
+otherwise.
+
+```
+manim -qh animations/strands_plain.py StrandsPlain
+```
