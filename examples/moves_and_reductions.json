@@ -1,0 +1,39 @@
+{
+  "format": "plabic-graph-studio",
+  "version": 1,
+  "graphs": [
+    {
+      "title": "moves_and_reductions",
+      "boundary": [
+        {"id":"b1","angle":120},
+        {"id":"b2","angle":60},
+        {"id":"b3","angle":0},
+        {"id":"b4","angle":-60},
+        {"id":"b5","angle":180}
+      ],
+      "vertices": [
+        {"id":"s1","colour":"white","x":-0.25,"y":0.5},
+        {"id":"s2","colour":"black","x":0.25,"y":0.5},
+        {"id":"s3","colour":"white","x":0.25,"y":0.0},
+        {"id":"s4","colour":"black","x":-0.25,"y":0.0},
+        {"id":"p","colour":"black","x":0.6,"y":0.0},
+        {"id":"x","colour":"white","x":0.58,"y":-0.3},
+        {"id":"y","colour":"black","x":0.52,"y":-0.62},
+        {"id":"m","colour":"white","x":-0.42,"y":-0.17},
+        {"id":"v","colour":"white","x":-0.58,"y":-0.33},
+        {"id":"u","colour":"black","x":-0.32,"y":-0.6},
+        {"id":"w","colour":"white","x":-0.62,"y":-0.66}
+      ],
+      "edges": [
+        ["b1","s1"], ["b2","s2"],
+        ["s1","s2"], ["s2","s3"], ["s3","s4"], ["s4","s1"],
+        ["s3","p"], ["p","b3"], ["p","x"],
+        ["x","y",[[0.66,-0.47]]], ["x","y",[[0.44,-0.44]]],
+        ["y","b4"],
+        ["s4","m"], ["m","v"],
+        ["v","b5"], ["v","u"], ["v","w"]
+      ],
+      "show": {"strands": false, "labels": false, "faceLabels": false}
+    }
+  ]
+}

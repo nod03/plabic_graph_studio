@@ -34,3 +34,17 @@ You need Python 3, Manim and Node.js 18 or later.
 
    If the file holds several graphs, pick one by title with `PGS_GRAPH=...`
    (the first graph is used otherwise).
+
+## Moves and reductions
+
+`moves_and_reductions.py` shows the moves (M1)–(M3) and reductions (R1)–(R3)
+of Postnikov (2006, §12) in that order, on the graph
+`examples/moves_and_reductions.json`. Only edges and vertices are drawn. Each
+step's name appears above the graph (blue for moves, purple for reductions),
+the area it acts on is highlighted in the same colour, and then the change
+happens. The starting graph is built so that each step sets up the next one
+(see the comment at the top of the script).
+
+```
+manim -qh animations/moves_and_reductions.py MovesAndReductions
+```
